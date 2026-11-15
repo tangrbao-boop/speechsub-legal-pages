@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SpeechSub Support</title>
+<style>:root{color-scheme:light dark;--ink:#202629;--muted:#57656b;--paper:#fbfcfc;
+--line:#d9e1e1;--accent:#176b68}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebed;--muted:#adb9be;
+--paper:#171c1f;--line:#394347;--accent:#81cfca}}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);
+color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+overflow-wrap:anywhere}header,main,footer{max-width:800px;margin:auto;padding:24px}
+header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+gap:20px;align-items:center;flex-wrap:wrap}nav{display:flex;flex-wrap:wrap;gap:18px}
+.brand{font-weight:650;letter-spacing:.02em}a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:2px}
+main{padding-top:36px;padding-bottom:40px}h1{font-size:clamp(26px,5vw,36px);line-height:1.3;
+margin:0 0 28px;letter-spacing:-.025em}h2{font-size:21px;line-height:1.5;margin:36px 0 14px}
+p{margin:0 0 20px}ul{padding-left:24px}li{margin-bottom:16px}code{font-family:ui-monospace,monospace;
+font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.skip{position:absolute;left:16px;top:-80px;background:var(--paper);padding:8px}
+.skip:focus{top:8px}@media(max-width:480px){header,main,footer{padding:20px}body{font-size:16px}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><span class="brand">SpeechSub</span><nav aria-label="Page navigation">
+<a href="privacy-en.html">Privacy Policy</a><a href="support-en.html">Support</a>
+<a href="support-zh.html" lang="zh-Hans">中文</a></nav></header>
+<main id="content"><article data-source-sha256="d7070367695d779fb2daf51d4bdce44ce1d7c800a3fc5976bb3dbc634e396b6e">
+<h1>SpeechSub Support</h1>
+<p>Last updated: November 15, 2026.</p>
+<p>Operator: Zhaolu Wang (individual developer)</p>
+<p>Support and privacy contact: <a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
+<h2>Supported use</h2>
+<p>SpeechSub is a macOS app for transcribing audio or video you select into captions on your device, then reviewing, editing, and exporting them. It requires macOS 14.0 or later. You can import existing captions to keep editing, and export SRT, WebVTT, ASS, and TXT. SpeechSub does not turn arbitrary video into a finished edit and is not a substitute for Final Cut Pro or other editing software.</p>
+<h2>Recognition, model downloads, and on-device processing</h2>
+<p>The default recognition engine is on-device Whisper. Apple Speech is optional, and is available only on macOS 26 or later when the on-device recognition path is connected; on macOS 14 through 25, only Whisper is used. Apple Speech recognition stays on the device and does not upload audio to Apple's cloud speech service.</p>
+<p>Whisper models may ship with the app or be downloaded on demand in Settings. Voice-activity detection ships with the app. The Qwen model used for Correct Caption Timing must be downloaded by you in Settings, is about 1.8 GB, and then adjusts the timing of existing captions offline on the device. It does not re-transcribe speech or send audio or captions to a cloud API. The official download source is <code>https://huggingface.co</code>; a backup line at <code>https://hf-mirror.com</code> may be used if needed. If a download fails, check your network and try again, or delete an incomplete model and download it again. Do not treat timing correction as a third recognition engine, and it does not start automatically after recognition.</p>
+<p>Recognition, review, and timing correction run on the device. Media and captions pass only between the local window and the local loopback service. Glossaries are added by you or imported from local files.</p>
+<h2>Deletion and privacy requests</h2>
+<ul>
+<li>Delete individual drafts in the draft box. Deleting a recognition-history entry removes only that entry, not the source media.</li>
+<li>Clear Temporary Recognition Files removes only temporary audio and recognition results from completed jobs, asks for confirmation first, and does not delete drafts, the glossary, or source media.</li>
+<li>Downloaded models can be deleted or downloaded again in Settings. Uninstalling the app or only moving it to the Trash does not mean local application data, bookmarks, trial state, or backups have been cleared.</li>
+<li>Delete source media and exported files in Finder or other tools. The app has no control that erases all local data at once. To remove application data manually, first quit the app and contact the privacy channel for guidance appropriate to your installation.</li>
+<li>SpeechSub cannot remotely delete visit or transaction records already processed by a model-download host or by Apple, and does not guarantee that a third-party request will be granted.</li>
+</ul>
+<h2>Trial and purchase support</h2>
+<p>SpeechSub offers a 14-day full-feature trial and a one-time Full Unlock, with no subscription or automatic renewal. After the trial ends, new recognition, alignment, and timing correction require Full Unlock; existing projects and already generated captions remain accessible and exportable. Apple handles purchase and restore-purchase flows. If you hit a store problem, send the displayed error code and contact support; do not send Apple passwords, payment-card details, or complete transaction receipts.</p>
+<h2>What to include when you contact us</h2>
+<p>Please include the SpeechSub version, macOS version, the steps that failed, and redacted error codes. First hide personal details, file paths, caption text, and account information in screenshots. Do not send passwords, private media, complete captions, or unredacted project files. If a sample is truly needed, confirm rights in the content and keep the material to the minimum. Support communications enter the support channel you choose.</p>
+<p>Support data is managed under a rule of retention for 90 days after the issue is resolved, except for applicable legal obligations and unresolved disputes. The developer manages this manually; no automatic cleanup mechanism exists. This does not confirm that any deletion has occurred or guarantee complete deletion of email-provider backups. You can ask about your data or request deletion through the email above. We do not promise a fixed response time.</p>
+</article></main>
+<footer>Operator: Zhaolu Wang (individual developer)</footer>
+</body>
+</html>

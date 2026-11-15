@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SpeechSub Privacy Policy</title>
+<style>:root{color-scheme:light dark;--ink:#202629;--muted:#57656b;--paper:#fbfcfc;
+--line:#d9e1e1;--accent:#176b68}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebed;--muted:#adb9be;
+--paper:#171c1f;--line:#394347;--accent:#81cfca}}
+*{box-sizing:border-box}html{scroll-behavior:auto}body{margin:0;background:var(--paper);
+color:var(--ink);font:17px/1.85 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+overflow-wrap:anywhere}header,main,footer{max-width:800px;margin:auto;padding:24px}
+header{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+gap:20px;align-items:center;flex-wrap:wrap}nav{display:flex;flex-wrap:wrap;gap:18px}
+.brand{font-weight:650;letter-spacing:.02em}a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;border-radius:2px}
+main{padding-top:36px;padding-bottom:40px}h1{font-size:clamp(26px,5vw,36px);line-height:1.3;
+margin:0 0 28px;letter-spacing:-.025em}h2{font-size:21px;line-height:1.5;margin:36px 0 14px}
+p{margin:0 0 20px}ul{padding-left:24px}li{margin-bottom:16px}code{font-family:ui-monospace,monospace;
+font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.skip{position:absolute;left:16px;top:-80px;background:var(--paper);padding:8px}
+.skip:focus{top:8px}@media(max-width:480px){header,main,footer{padding:20px}body{font-size:16px}}</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header><span class="brand">SpeechSub</span><nav aria-label="Page navigation">
+<a href="privacy-en.html">Privacy Policy</a><a href="support-en.html">Support</a>
+<a href="privacy-zh.html" lang="zh-Hans">中文</a></nav></header>
+<main id="content"><article data-source-sha256="45ae8d0305b8d1e520c66630c70917a40781f653810ac73e7b2512f9df01ad7e">
+<h1>SpeechSub Privacy Policy</h1>
+<p>Effective date: November 15, 2026.</p>
+<p>Last updated: November 15, 2026.</p>
+<p>Operator: Zhaolu Wang (individual developer)</p>
+<p>Support and privacy contact: <a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
+<h2>Scope</h2>
+<p>This policy applies to the macOS version of SpeechSub (声幕). SpeechSub requires macOS 14.0 or later. It transcribes audio or video you select into captions on your device, and lets you review, edit, and export them. You can also import existing caption files to keep editing. No SpeechSub account is required. This policy does not cover other platform versions that have not been described separately.</p>
+<h2>Local media, captions, and storage</h2>
+<p>When you choose local audio or video through the system file picker, or import existing captions, SpeechSub reads and processes those files on your device. Source media, recognition results, edited captions, and glossaries are not uploaded to SpeechSub servers as recognition or timing-correction content, and the app does not operate a cloud recognition service. Exported captions are saved where you choose. Source media is not overwritten.</p>
+<p>The app stores interface preferences, file-access bookmarks, custom glossaries, named drafts, recognition history, downloaded model files, runtime logs, and temporary audio and recognition results created by a job in the local application-data directory. Drafts keep a local reference to the original file and do not copy the source media. Recognition history keeps lightweight results such as captions and waveforms, and does not copy the original audio or video. This local data can relate to your media and captions and should not be treated as anonymous.</p>
+<p>Temporary recognition results are kept for 24 hours by default, with a default total limit of 2 GB. You can delete individual drafts in the draft box, delete a single recognition-history entry, or use Clear Temporary Recognition Files to remove temporary audio and recognition results from completed jobs. Those actions ask for confirmation first and do not delete source media, the glossary, or drafts and history not covered by the action. The app currently has no control that erases all local data at once. You manage and delete source media and exported files through Finder or other file-management tools.</p>
+<h2>Recognition engines, model downloads, and on-device processing</h2>
+<p>The default recognition engine is on-device Whisper. Whisper models may ship with the app or be downloaded on demand in Settings into the local application-data directory, after which recognition runs on the device. The voice-activity-detection component ships with the app and is not listed as a downloadable model.</p>
+<p>Apple Speech is an optional recognition engine, available only on macOS 26 or later when the on-device recognition path is connected. The app's minimum system version remains macOS 14.0; on macOS 14 through 25, only Whisper is used. Apple Speech uses on-device model interfaces only and does not fall back to a method that uploads audio to Apple's cloud speech service. When a connected Apple Speech engine is selected, that recognition run uses the on-device path and does not require a downloaded Whisper model. The first time you use it, the system may ask for speech-recognition permission. The current use is to process audio or video files you already selected, not to record live from the microphone. The app does not request Contacts, Location, or Camera permission.</p>
+<p>Correct Caption Timing is available only after recognition results exist, and only when you choose it. It uses a local Qwen forced-alignment model to adjust the timing of existing captions. It does not re-transcribe speech, and it does not send audio or captions to SpeechSub or to a third-party cloud API during timing correction. That model must be downloaded by you in Settings before it can be used; it is not preloaded in the app package and is about 1.8 GB. Timing correction then runs offline on the device.</p>
+<p>On-demand model downloads contact the network to fetch model files. The current official source is <code>https://huggingface.co</code>. If that source cannot complete the download, the app may switch to the backup line <code>https://hf-mirror.com</code>. The download consists of model weights and related configuration files, which are verified and written to the local application-data directory. Your media, captions, glossary, and file paths are not uploaded as download-request content. Those hosts may still log network information needed for the connection, such as IP addresses; retention and handling follow the operator's rules. We have not verified a universal retention period, data location, or limitation on other uses covering all download requests, and make no such promises. Before using the official source, read the <a rel="noreferrer" href="https://huggingface.co/privacy">Hugging Face Privacy Policy</a>. The backup line is subject to its actual operator's rules.</p>
+<p>The desktop app starts a local service on the loopback address. Media and captions pass only between that local service and the local window, and are not sent to the internet by that path. Glossaries are added by you or imported from local files; the app does not preload or download categorized glossary packs.</p>
+<h2>Apple store</h2>
+<p>Apple handles App Store payments. SpeechSub uses StoreKit product information and verified trial/purchase facts to determine access for the 14-day full-feature trial and one-time Full Unlock, and stores necessary trial state locally. The trial is not a subscription and does not auto-renew or charge automatically. After the trial ends, new recognition, alignment, and timing correction require Full Unlock; existing projects and already generated captions remain accessible and exportable. The app has no custom payment server and does not receive your Apple account password or payment card number. Apple's services are separately subject to its <a rel="noreferrer" href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</p>
+<h2>Deletion, withdrawal, and contact</h2>
+<p>You can delete a downloaded model in Settings and download it again. Deleting a local model file does not affect source media, drafts, the glossary, or exported captions. Uninstalling the app, only moving it to the Trash, or resetting interface preferences should not be treated as deleting all local data. Drafts, history, glossaries, downloaded models, file bookmarks, trial state in the application-data directory, and backups may remain and require separate handling. The app does not promise to clear those copies automatically.</p>
+<p>The app does not implement its own analytics-upload or advertising service. This does not mean that no third party processes data, such as model-download hosts logging visits or Apple handling store transactions. If you contact us, the contact details, issue description, and attachments you supply enter your chosen support channel. Avoid sending keys, private media, or unredacted captions. Support data is managed under a rule of retention for 90 days after the issue is resolved, except for applicable legal obligations and unresolved disputes. The developer manages this manually; no automatic cleanup mechanism exists. This does not confirm that any deletion has occurred or guarantee complete deletion of email-provider backups. You can ask about your data or request deletion through the email above.</p>
+<p>Technical support data is used to resolve the issues you raise. Contact details, inquiry content, and attachments you voluntarily provide in ordinary business cooperation inquiries are used for cooperation communications and retained for 90 days after discussions end. Where necessary for contract performance, applicable legal obligations, or unresolved disputes, relevant data is retained only to the extent and for the period necessary. The individual developer personally manages this data manually. Customer support emails are not automatically used for marketing, and business cooperation inquiries do not constitute marketing authorization. Business inquiry data is also managed without automatic cleanup, and complete deletion of email-provider backups is not guaranteed.</p>
+<p>This product is not a service directed at children. For access, correction, deletion, withdrawal, or other personal-data rights requests, use the privacy contact above. Requests are handled under applicable law; the outcome for third-party copies depends on the relevant service's response. When this policy changes, we will update its public page and date. Changes involving new transmissions or purposes must be explained before use and obtain any authorization required by law.</p>
+<h2>Public pages and website visits</h2>
+<p>The public pages are hosted on GitHub Pages. GitHub logs and stores visitor IP addresses for security purposes, whether or not visitors are signed in. This page uses no advertising, third-party analytics scripts, or cookies set by the page itself, collects no form submissions, and creates no user database. The host still processes visit data under its own rules. Specific retention periods have not been verified. Any cookies set by the platform depend on its rules and actual responses. See the <a rel="noreferrer" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>. Email providers may also process messages and backups under their rules; we cannot guarantee deletion of their copies.</p>
+</article></main>
+<footer>Operator: Zhaolu Wang (individual developer)</footer>
+</body>
+</html>
