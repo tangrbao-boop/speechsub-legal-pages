@@ -31,14 +31,14 @@ font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var
 <a href="support-en.html" lang="en">English</a></nav></header>
 <main id="content"><article data-source-sha256="bb0768d7337055d46d1a4fa9e1cee5046fc9ad30b5459f95a1236cf8463f1930">
 <h1>声幕 SpeechSub 支持</h1>
-<p>最近更新：2026年11月15日。</p>
+<p>最近更新：<time datetime="2026-12-03">2026年12月3日</time>。</p>
 <p>运营主体：王召露（个人开发者）</p>
 <p>支持及隐私联系：<a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
 <h2>支持范围</h2>
 <p>声幕是 macOS 应用，用于在本机把你选择的音频或视频识别成字幕，并供你校对、编辑和导出。需要 macOS 14.0 或更高版本。你可以导入已有字幕继续编辑，也可以导出 SRT、WebVTT、ASS 和 TXT。声幕不把任意视频自动剪辑成完成影片，也不替代 Final Cut Pro 或其他剪辑软件。</p>
 <h2>识别、模型下载与本机处理</h2>
-<p>默认识别引擎是本机 Whisper。Apple Speech 是可选引擎，仅在 macOS 26 或更高版本、且本机识别通路接通时可用；在 macOS 14 至 25 上只使用 Whisper。Apple Speech 只在设备内完成识别，不会把音频上传到 Apple 云端识别服务。</p>
-<p>Whisper 模型可随应用提供，或在设置中按需下载。语音活动检测随应用提供。用于“校正字幕时间”的千问模型需你在设置中主动下载，体积约 1.8 GB，下载后在本机离线校正已有字幕的时间，不重新识别，也不把音频或字幕发送到云端接口。官方下载源为 <code>https://huggingface.co</code>，必要时可改用备用线路 <code>https://hf-mirror.com</code>。下载失败时，请检查网络后重试；也可删除不完整的模型后重新下载。不要把这项校时当作新的识别引擎，它也不会在识别后自动开始。</p>
+<p>默认识别引擎是本机 Whisper。应用内置 Whisper 运行时和 Silero 语音活动检测（VAD）。Apple Speech 是可选引擎，仅在 macOS 26 或更高版本、且本机识别通路接通时可用；在 macOS 14 至 25 上只使用 Whisper。Apple Speech 只在设备内完成识别，不会把音频上传到 Apple 云端识别服务。</p>
+<p>Whisper 的 Base、Small 和 Turbo 模型由你按需在设置中下载。模型下载到本机应用数据目录后，Whisper 在设备上离线执行识别。用于“校正字幕时间”的千问模型需你在设置中主动下载，体积约 1.8 GB，下载后在本机离线校正已有字幕的时间，不重新识别，也不把音频或字幕发送到云端接口。下载线路包括 <code>https://modelscope.cn</code>、<code>https://hf-mirror.com</code> 和 <code>https://huggingface.co</code>。声幕优先使用设置中选定的线路，失败时可以自动尝试其他线路。下载失败时，请检查网络后重试；也可删除不完整的模型后重新下载。不要把这项校时当作新的识别引擎，它也不会在识别后自动开始。</p>
 <p>识别、校对和校时都在本机完成。媒体和字幕只在本机窗口与本机回环服务之间传递。词库由你手动添加或从本机文件导入。</p>
 <h2>删除与隐私请求</h2>
 <ul>
