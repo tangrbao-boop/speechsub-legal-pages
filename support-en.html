@@ -22,37 +22,51 @@ margin:0 0 28px;letter-spacing:-.025em}h2{font-size:21px;line-height:1.5;margin:
 p{margin:0 0 20px}ul{padding-left:24px}li{margin-bottom:16px}code{font-family:ui-monospace,monospace;
 font-size:.9em}footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
 .skip{position:absolute;left:16px;top:-80px;background:var(--paper);padding:8px}
-.skip:focus{top:8px}@media(max-width:480px){header,main,footer{padding:20px}body{font-size:16px}}</style>
+.skip:focus{top:8px}@media(max-width:480px){header,main,footer{padding:20px}body{font-size:16px}}
+.glance{margin:0 0 24px;padding:18px 22px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px}
+.glance h2{margin:0 0 8px}.glance ul{margin:0}.glance li{margin-bottom:6px}.glance li:last-child{margin-bottom:0}</style>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header><span class="brand">SpeechSub</span><nav aria-label="Page navigation">
 <a href="privacy-en.html">Privacy Policy</a><a href="support-en.html">Support</a>
 <a href="support-zh.html" lang="zh-Hans">中文</a></nav></header>
-<main id="content"><article data-source-sha256="d7070367695d779fb2daf51d4bdce44ce1d7c800a3fc5976bb3dbc634e396b6e">
+<main id="content"><article>
 <h1>SpeechSub Support</h1>
+<aside class="glance" aria-labelledby="at-a-glance">
+<h2 id="at-a-glance">At a Glance</h2>
+<ul>
+<li><strong>Your work stays on your Mac.</strong> SpeechSub handles your audio, video, captions, glossaries, and drafts on your device and never uploads them.</li>
+<li><strong>Work offline after setup.</strong> The app includes the Whisper runtime and Silero VAD. Download the models you need in Settings, then transcribe, edit, and adjust timing offline.</li>
+<li><strong>Three download routes supply the model files.</strong> The app sends no project content when downloading models.</li>
+<li><strong>Try it free for 14 days with no automatic charge.</strong> You can still open and export existing projects after the trial. Full Unlock is a one-time purchase with no subscription.</li>
+</ul>
+</aside>
 <p>Last updated: <time datetime="2026-12-03">December 3, 2026</time>.</p>
 <p>Operator: Zhaolu Wang (individual developer)</p>
 <p>Support and privacy contact: <a rel="noreferrer" href="mailto:6666699999@live.com">6666699999@live.com</a></p>
-<h2>Supported use</h2>
-<p>SpeechSub is a macOS app for transcribing audio or video you select into captions on your device, then reviewing, editing, and exporting them. It requires macOS 14.0 or later. You can import existing captions to keep editing, and export SRT, WebVTT, ASS, and TXT. SpeechSub does not turn arbitrary video into a finished edit and is not a substitute for Final Cut Pro or other editing software.</p>
-<h2>Recognition, model downloads, and on-device processing</h2>
-<p>The default recognition engine is on-device Whisper. The Whisper runtime and Silero voice activity detection (VAD) ship with the app. Apple Speech is optional, and is available only on macOS 26 or later when the on-device recognition path is connected; on macOS 14 through 25, only Whisper is used. Apple Speech recognition stays on the device and does not upload audio to Apple's cloud speech service.</p>
-<p>Download the Whisper Base, Small, or Turbo model you need in Settings. After the model is saved in the local application-data directory, Whisper runs transcription offline on your device. The Qwen model used for Correct Caption Timing must be downloaded by you in Settings, is about 1.8 GB, and then adjusts the timing of existing captions offline on the device. It does not re-transcribe speech or send audio or captions to a cloud API. The download routes are <code>https://modelscope.cn</code>, <code>https://hf-mirror.com</code>, and <code>https://huggingface.co</code>. SpeechSub tries the route you select in Settings first and may try another route if the download fails. If a download fails, check your network and try again, or delete an incomplete model and download it again. Do not treat timing correction as a third recognition engine, and it does not start automatically after recognition.</p>
-<p>Recognition, review, and timing correction run on the device. Media and captions pass only between the local window and the local loopback service. Glossaries are added by you or imported from local files.</p>
-<h2>Deletion and privacy requests</h2>
+<h2>Getting started</h2>
+<p>Transcribe audio or video on your Mac, or import existing captions to keep editing. SpeechSub requires macOS 14.0 or later and exports SRT, WebVTT, ASS, and TXT for use in editors such as Final Cut Pro.</p>
+<p>SpeechSub uses Whisper by default. The Whisper runtime and Silero VAD, which finds the parts of the recording with speech, come with the app. Download the Base, Small, or Turbo model you need in Settings, then transcribe offline.</p>
+<p>Apple Speech is a system capability and does not appear in model management. You can choose it on macOS 26 or later when the on-device recognition path is connected. On macOS 14 through 25, SpeechSub uses Whisper. Apple Speech does not upload your audio to Apple’s cloud speech service and does not need a Whisper model.</p>
+<p>To adjust the timing of captions you already generated, choose Correct Caption Timing. First download the Qwen model (about 1.8 GB) in Settings. The model adjusts timing offline on your Mac without transcribing the audio again or sending audio or captions to a cloud service.</p>
+<p>Model downloads are available from <code>https://modelscope.cn</code>, <code>https://hf-mirror.com</code>, and <code>https://huggingface.co</code>. SpeechSub tries your chosen route first and may try another if it fails. The app verifies and saves the model weights and configuration files on your Mac. The download request contains none of your audio, video, captions, glossaries, drafts, or file paths.</p>
+<p>If a download fails, check your connection and try again. You can also delete an incomplete model before trying again.</p>
+<h2>Deleting data and making privacy requests</h2>
 <ul>
-<li>Delete individual drafts in the draft box. Deleting a recognition-history entry removes only that entry, not the source media.</li>
-<li>Clear Temporary Recognition Files removes only temporary audio and recognition results from completed jobs, asks for confirmation first, and does not delete drafts, the glossary, or source media.</li>
-<li>Downloaded models can be deleted or downloaded again in Settings. Uninstalling the app or only moving it to the Trash does not mean local application data, bookmarks, trial state, or backups have been cleared.</li>
-<li>Delete source media and exported files in Finder or other tools. The app has no control that erases all local data at once. To remove application data manually, first quit the app and contact the privacy channel for guidance appropriate to your installation.</li>
-<li>SpeechSub cannot remotely delete visit or transaction records already processed by a model-download host or by Apple, and does not guarantee that a third-party request will be granted.</li>
+<li>Delete drafts one at a time in the draft box, or remove an entry from recognition history. Deleting a history entry leaves your source media in place.</li>
+<li>Clear Temporary Recognition Files asks you to confirm, then removes temporary audio and results from completed jobs. It leaves drafts, the glossary, and source media in place.</li>
+<li>Delete or download models again in Settings. Removing a model leaves your source media, drafts, glossary, and caption exports in place.</li>
+<li>Manage source media and exports in Finder or a similar tool. App data, file bookmarks, trial state, and backups may remain after uninstalling or resetting preferences. To clear local data, quit the app and email us for steps for your installation. There is no single button that erases all app data.</li>
+<li>For visit or transaction records already held by a model download host or Apple, contact that service. SpeechSub cannot delete those records remotely. You can also email us to request access, correction, or deletion of personal data, or to withdraw consent.</li>
 </ul>
-<h2>Trial and purchase support</h2>
-<p>SpeechSub offers a 14-day full-feature trial and a one-time Full Unlock, with no subscription or automatic renewal. After the trial ends, new recognition, alignment, and timing correction require Full Unlock; existing projects and already generated captions remain accessible and exportable. Apple handles purchase and restore-purchase flows. If you hit a store problem, send the displayed error code and contact support; do not send Apple passwords, payment-card details, or complete transaction receipts.</p>
-<h2>What to include when you contact us</h2>
-<p>Please include the SpeechSub version, macOS version, the steps that failed, and redacted error codes. First hide personal details, file paths, caption text, and account information in screenshots. Do not send passwords, private media, complete captions, or unredacted project files. If a sample is truly needed, confirm rights in the content and keep the material to the minimum. Support communications enter the support channel you choose.</p>
-<p>Support data is managed under a rule of retention for 90 days after the issue is resolved, except for applicable legal obligations and unresolved disputes. The developer manages this manually; no automatic cleanup mechanism exists. This does not confirm that any deletion has occurred or guarantee complete deletion of email-provider backups. You can ask about your data or request deletion through the email above. We do not promise a fixed response time.</p>
+<h2>Trial and purchase</h2>
+<p>The 14-day trial includes all features and ends with no automatic charge. Full Unlock is a one-time purchase with no subscription. After the trial, you can still open and export existing projects and captions. New transcription, alignment, and timing correction require Full Unlock.</p>
+<p>Apple handles purchases and restores. If something goes wrong in the store, send us the error code shown on screen. Keep your Apple account password, card details, and full receipts private.</p>
+<h2>What to send when you need help</h2>
+<p>Tell us your SpeechSub version, macOS version, and what you did before the problem. Include any error code with sensitive information removed. Please also hide caption text in screenshots.</p>
+<p>Before sharing screenshots, hide personal details, file paths, and account information. Please leave out passwords, keys, private media, full captions, and unredacted project files. If we need a sample, make sure you have the right to share it and send only what we need to help. Messages and attachments go to the support channel you use.</p>
+<p>We use support emails and attachments to resolve the issue you raise. The developer handles them manually under a 90-day retention policy that starts once the issue is resolved. Legal obligations or unresolved disputes may require us to keep them longer. Email providers may retain backups. You can email us to ask about your data or request deletion.Response times vary.</p>
 </article></main>
 <footer>Operator: Zhaolu Wang (individual developer)</footer>
 </body>
